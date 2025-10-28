@@ -1,95 +1,127 @@
-# CCEP MACH Microservice Exercise
+✅ CCEP MACH Microservice Exercise
+
+Candidate Name: PUNEETH H K
+
+📌 Overview
+
+This project is a Health Goals Microservice built using Node.js (Express) + MongoDB (Mongoose).
+It follows MACH architectural principles:
+
+  Microservices: Independent, deployable service
+
+  API-first: Entire functionality exposed via REST APIs
+
+  Cloud-native: Config driven, suitable for container/cloud deployment
+
+  Headless: Backend only, any frontend can consume
+
+The service allows users to:
+
+  Create new health goals
+
+  List all goals
+
+  Update an existing goal
+
+  Delete a goal
+
+🚀 Setup Instructions
+
+✅ Prerequisites
+
+  Node.js v18+ installed
+
+  MongoDB running locally or MongoDB Atlas connection string
+
+✅ Clone repository
+  git clone https://github.com/punith-hk/ccep-microservice.git
+  cd ccep-microservice
+
+✅ Install dependencies
+  npm install
+
+✅ Create environment file
+
+  Copy .env.example to .env:
+
+  PORT=3000
+  MONGO_URI=mongodb://127.0.0.1:27017/ccep
+  NODE_ENV=development
+
+✅ Start server
+  npm run dev
+
+Server is live at:
+
+http://localhost:3000
+
+🧪 Running Tests
+
+This project uses Jest + Supertest for API endpoint testing.
+
+npm test
+
+
+📡 API Reference
+
+Base URL:
+
+http://localhost:3000/goals
+
+Method	Endpoint	Description
+  POST	/goals	Create a new health goal
+  GET	/goals	Get all health goals
+  PUT	/goals/:id	Update a specific goal
+  DELETE	/goals/:id	Delete a specific goal
+  GET	/health	Health monitoring endpoint
+
+📌 Example Request Body
+
+{
+  "title": "Daily Walking",
+  "targetValue": 8000,
+  "unit": "steps",
+  "dueDate": "2025-12-31"
+}
+
+🏗️ Architecture Diagram
+flowchart TD
+Client[Mobile or Web App] -->|REST API| API[Health Goals Microservice]
+API --> DB[(MongoDB)]
+API --> HealthCheck[/ /health Endpoint /]
+
+
+Tech Stack	Node.js + Express + MongoDB
+Data schema	Flexible using Mongoose
+Validation	Joi for input validation
+Errors	Centralized error handler
+API Style	Stateless REST architecture
+Key Assumption
+
+
+✅ MACH Principles Alignment
+
+MACH Principle	Implementation
+Microservices	Standalone deployable backend service
+API-first	Fully functional through REST APIs
+Cloud-native	.env configs, readiness probe /health
+Headless	No UI. Any frontend can consume
+
+📂 Folder Structure
+src/
+ ├─ controllers/
+ ├─ routes/
+ ├─ models/
+ ├─ validators/
+ ├─ middleware/
+ ├─ app.ts
+ └─ server.ts
+tests/
+.env.example
+README.md
+package.json
 
 
 
-## Candidate Name
-
-**Candidate Name:** PUNEETH H K
-
-
----
-
-
-## Objective
-Design and implement a simple microservice that adheres to **MACH architecture principles**:
-- **Microservices**: Independently deployable services.
-- **API-first**: All functionality exposed via APIs.
-- **Cloud-native**: Designed for cloud environments.
-- **Headless**: Decoupled frontend and backend.
-
-The microservice should expose a RESTful API to manage a resource (for example, a **health goal** for consumers).
-
----
-
-## Requirements
-
-
-### 1. Design the Microservice
-- Define the resource your service will manage (e.g., health goals, user profiles, tasks). For example, you may choose to manage a `health goal` resource.
-- Create a **brief architectural diagram** showing how your service fits into a MACH ecosystem and potential interactions with other services.  
-  > You may use Mermaid.js, draw.io, or any tool of your choice. Include the diagram (or link) in your repo, preferably in a `/docs` folder or directly in the README.
-
-
-### 2. Implement the Microservice
-- Choose a programming language and framework:
-  - **Java** (Spring Boot)
-  - **Python** (Flask or FastAPI)
-  - **JavaScript/TypeScript** (Node.js with Express or NestJS)
-- Implement a RESTful API with endpoints for:
-  - `POST /resource` → Create a new resource
-  - `GET /resource` → Retrieve all resources
-  - `PUT /resource/{id}` → Update a resource
-  - `DELETE /resource/{id}` → Delete a resource
-- Include:
-  - Input validation
-  - Error handling
-
-
-### 3. Documentation
-Add clear documentation in your repo that explains:
-- How to set up and run the service locally (use code blocks for commands).
-- The design choices you made, including any assumptions.
-- How your service adheres to MACH principles.
-
-**Recommended Documentation Structure:**
-- Setup
-- Usage
-- Design Decisions
-- MACH Principles
-- API Reference
-- Testing
-
-
-### 4. Testing
-- Write **unit tests** for your API endpoints.  
-- Provide instructions on how to run the tests.  
-
-
-### 5. Optional Enhancements 
-- Cloud deployment instructions (AWS, Azure, GCP).  
-- Simple frontend interface (e.g., React) to interact with the API. 
-- Infrastructure as Code (Terraform) for provisioning.
-- Briefly describe your approach to automated testing and deployment (CI/CD).
-
-
-## Deliverables
-- Working microservice in your chosen language/framework.  
-- README documenting design and setup.  
-- Unit tests.  
-- Optional: diagrams, deployment/config files, frontend.  
-
----
-
-
-## Getting Started
-- [ ] Fork this repository (`ccep-mach-microservice-exercise`) into your own GitHub account
-- [ ] Fill in your name at the top of this README under *Candidate Name*
-- [ ] Implement your solution in the forked repository
-- [ ] Update the README with your instructions and design notes
-- [ ] Share the link to your completed repository
-
----
-
-
-## Candidate Note on Evaluation
-Submissions will be evaluated on correctness, code quality, documentation clarity, adherence to MACH principles, and test coverage.
+Thank you for taking the time to review my submission.
+Please feel free to reach out for any clarifications.
